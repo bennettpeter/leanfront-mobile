@@ -1,11 +1,13 @@
 package org.mythtv.lfmobile;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.Menu;
 import android.view.View;
@@ -30,6 +32,13 @@ import org.mythtv.lfmobile.data.Settings;
 import org.mythtv.lfmobile.databinding.ActivityMainBinding;
 import org.mythtv.lfmobile.ui.settings.SettingsFragment;
 import org.mythtv.lfmobile.ui.videolist.VideoListModel;
+
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class MainActivity extends AppCompatActivity {
@@ -59,6 +68,8 @@ public class MainActivity extends AppCompatActivity {
     public static final String LIST_VIDEOPATH = "LIST_VIDEOPATH";
     public static final String LIST_LISTGROUP = "LIST_LISTGROUP";
     public static final String RESUME_NAVITEM = "RESUME_NAVITEM";
+    private static final String TAG = "lfm";
+    private static final String CLASS = "MainActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,6 +78,7 @@ public class MainActivity extends AppCompatActivity {
         views = res.getStringArray(R.array.startview_pref_values);
         model = new ViewModelProvider(this).get(MainActivityModel.class);
         MainActivityModel.instance = model;
+        deployAssetFile();
         ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(mainView = binding.getRoot());
         setSupportActionBar(binding.appBarMain.toolbar);
@@ -132,6 +144,49 @@ public class MainActivity extends AppCompatActivity {
         });
         binding.appBarMain.toolbar.setTitleTextAppearance(this,R.style.ToolbarTitleText);
         binding.appBarMain.toolbar.setSubtitleTextAppearance(this,R.style.ToolbarSubtitleText);
+    }
+
+    static void deployAssetFile() {
+        Context context = MyApplication.getAppContext();
+        String assetFileName = "pref_defaults.xml";
+        String outputFileName = "shared_prefs/pref_defaults.xml";
+        // Target location: /data/user/0/<your.package>/<outputFileName>
+        File outFile = new File(context.getDataDir(), outputFileName);
+        // Check if the defaults file is already up to date and if so,
+        // return to avoid copying it unnecessarily again
+        if (outFile.exists()) {
+            try (BufferedReader rdr = new BufferedReader(new InputStreamReader(new FileInputStream(outFile)))) {
+                for (; ; ) {
+                    String line = rdr.readLine();
+                    if (line == null)
+                        break;
+                    if (line.contains("name=\"VersionName\">")) {
+                        String[] split = line.split("[<>]");
+                        if (BuildConfig.VERSION_NAME.equals(split[2]))
+                            return;
+                        else
+                            break;
+                    }
+                }
+            } catch (IOException ignored) {
+            }
+        }
+
+        try (
+                BufferedReader rdr = new BufferedReader(new InputStreamReader(context.getAssets().open(assetFileName)));
+                FileWriter wrt = new FileWriter(outFile)) {
+            for (; ; ) {
+                String line = rdr.readLine();
+                if (line == null)
+                    break;
+                wrt.write(line + "\n");
+                if ("<map>".equals(line))
+                    wrt.write("    <string name=\"VersionName\">" + BuildConfig.VERSION_NAME + "</string>\n");
+            }
+            wrt.flush();
+        } catch (IOException e) {
+            Log.e(TAG, CLASS + " Exception deploying " + outputFileName, e);
+        }
     }
 
     private void getStartView() {

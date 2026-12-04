@@ -16,36 +16,31 @@
             android:key="pref_http_port"
             android:title="@string/pref_title_http_port"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_title_http_port"
-            android:defaultValue="6544"/>
+            android:dialogTitle="@string/pref_title_http_port"/>
 
         <EditTextPreference
             android:key="pref_backend_userid"
             android:title="@string/pref_title_backend_userid"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_title_backend_userid"
-            android:defaultValue=""/>
+            android:dialogTitle="@string/pref_title_backend_userid"/>
 
         <EditTextPreference
             android:key="pref_backend_passwd"
             android:title="@string/pref_title_backend_passwd"
             app:useSimpleSummaryProvider="false"
-            android:dialogTitle="@string/pref_title_backend_passwd"
-            android:defaultValue=""/>
+            android:dialogTitle="@string/pref_title_backend_passwd"/>
 
         <EditTextPreference
             android:key="pref_backend_mac"
             android:title="@string/pref_title_backend_mac"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_title_backend_mac"
-            android:defaultValue=""/>
+            android:dialogTitle="@string/pref_title_backend_mac"/>
 
         <EditTextPreference
             android:key="pref_max_vids"
             android:title="@string/pref_max_vids"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_max_vids"
-            android:defaultValue="20000"/>
+            android:dialogTitle="@string/pref_max_vids"/>
 
     </PreferenceCategory>
 
@@ -58,37 +53,32 @@
             android:entries="@array/decode_pref_entries"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/pref_ff_title"
-            android:entryValues="@array/decode_values"
-            android:defaultValue="auto"/>
+            android:entryValues="@array/decode_values"/>
 
         <ListPreference
             android:key="pref_video"
             android:title="@string/pref_ff_video_title"
             android:entries="@array/decode_pref_entries"
             app:useSimpleSummaryProvider="true"
-            android:entryValues="@array/decode_values"
-            android:defaultValue="auto"/>
+            android:entryValues="@array/decode_values"/>
 
         <EditTextPreference
             android:key="pref_skip_fwd"
             android:title="@string/pref_title_skip_fwd"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_title_skip_fwd"
-            android:defaultValue="60"/>
+            android:dialogTitle="@string/pref_title_skip_fwd"/>
 
         <EditTextPreference
             android:key="pref_skip_back"
             android:title="@string/pref_title_skip_back"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_title_skip_back"
-            android:defaultValue="10"/>
+            android:dialogTitle="@string/pref_title_skip_back"/>
 
         <EditTextPreference
             android:key="pref_jump"
             android:title="@string/pref_title_jump"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_title_jump"
-            android:defaultValue="5"/>
+            android:dialogTitle="@string/pref_title_jump"/>
 
         <ListPreference
             android:key="pref_prevnext"
@@ -96,8 +86,7 @@
             android:entries="@array/prevnext_entries"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/pref_title_prevnext"
-            android:entryValues="@array/prevnext_values"
-            android:defaultValue="@string/pref_value_prevnext_jump"/>
+            android:entryValues="@array/prevnext_values"/>
 
         <ListPreference
             android:key="pref_commskip"
@@ -105,52 +94,45 @@
             android:entries="@array/commskip_pref_entries"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/title_commskip"
-            android:entryValues="@array/commskip_values"
-            android:defaultValue="0"/>
+            android:entryValues="@array/commskip_values"/>
 
         <EditTextPreference
             android:key="pref_commskip_start"
             android:title="@string/pref_commskip_start"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_commskip_start"
-            android:defaultValue="0"/>
+            android:dialogTitle="@string/pref_commskip_start"/>
 
         <EditTextPreference
             android:key="pref_commskip_end"
             android:title="@string/pref_commskip_end"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_commskip_end"
-            android:defaultValue="0"/>
+            android:dialogTitle="@string/pref_commskip_end"/>
 
         <EditTextPreference
             android:key="pref_num_cc_chans"
             android:title="@string/pref_num_cc_chans"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_num_cc_chans"
-            android:defaultValue="2"/>
+            android:dialogTitle="@string/pref_num_cc_chans"/>
 
         <EditTextPreference
             android:key="pref_drag_range"
             android:title="@string/pref_drag_range"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/pref_drag_range"
-            android:dialogMessage="@string/pref_drag_range_desc"
-            android:defaultValue="20"/>
+            android:dialogMessage="@string/pref_drag_range_desc"/>
 
         <EditTextPreference
             android:key="pref_drag_accel"
             android:title="@string/pref_drag_accel"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/pref_drag_accel"
-            android:dialogMessage="@string/pref_drag_accel_desc"
-            android:defaultValue="3.5"/>
+            android:dialogMessage="@string/pref_drag_accel_desc"/>
 
         <EditTextPreference
             android:key="pref_duration_textsize"
             android:title="@string/pref_duration_textsize"
             app:useSimpleSummaryProvider="true"
-            android:dialogTitle="@string/pref_duration_textsize"
-            android:defaultValue="14"/>
+            android:dialogTitle="@string/pref_duration_textsize"/>
 
     </PreferenceCategory>
     <PreferenceCategory
@@ -162,8 +144,7 @@
             android:entries="@array/seq_pref_entries"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/pref_seq"
-            android:entryValues="@array/seq_values"
-            android:defaultValue="starttime"/>
+            android:entryValues="@array/seq_values"/>
 
         <ListPreference
             android:key="pref_seq_ascdesc"
@@ -171,13 +152,11 @@
             android:entries="@array/ascdesc_pref_entries"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/pref_seq_ascdesc"
-            android:entryValues="@array/ascdesc_values"
-            android:defaultValue="asc"/>
+            android:entryValues="@array/ascdesc_values"/>
 
         <SwitchPreference
             android:key="pref_hide_watched"
-            android:title="@string/pref_hide_watched"
-            android:defaultValue="false"/>
+            android:title="@string/pref_hide_watched"/>
 
     </PreferenceCategory>
 
@@ -188,8 +167,7 @@
         android:key="pref_guide_timeslots"
         android:title="@string/pref_guide_timeslots"
         app:useSimpleSummaryProvider="true"
-        android:dialogTitle="@string/pref_guide_timeslots"
-        android:defaultValue="8"/>
+        android:dialogTitle="@string/pref_guide_timeslots"/>
 
     </PreferenceCategory>
 
@@ -201,13 +179,11 @@
             android:title="@string/pref_tweak_ts_search_pkts"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/pref_tweak_ts_search_pkts"
-            android:dialogMessage="@string/pref_tweaks_desc"
-            android:defaultValue="2600"/>
+            android:dialogMessage="@string/pref_tweaks_desc"/>
 
         <SwitchPreference
             android:key="pref_land_bottomnav"
-            android:title="@string/pref_land_bottomnav"
-            android:defaultValue="false"/>
+            android:title="@string/pref_land_bottomnav"/>
 
         <ListPreference
             android:key="pref_startview"
@@ -215,8 +191,7 @@
             android:entries="@array/startview_pref_entries"
             app:useSimpleSummaryProvider="true"
             android:dialogTitle="@string/pref_startview_title"
-            android:entryValues="@array/startview_pref_values"
-            android:defaultValue="@string/sdef_startview"/>
+            android:entryValues="@array/startview_pref_values"/>
 
     </PreferenceCategory>
 </PreferenceScreen>

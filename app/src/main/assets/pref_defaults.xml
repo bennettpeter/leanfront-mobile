@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <!--Settings default values, used in Settings.java-->
+    <string name="pref_http_port">6544</string>
+    <string name="pref_backend_userid"></string>
+    <string name="pref_backend_passwd"></string>
+    <string name="pref_backend_mac"></string>
+    <string name="pref_max_vids">20000</string>
+    <string name="pref_audio">auto</string>
+    <string name="pref_video">auto</string>
+    <string name="pref_skip_fwd">60</string>
+    <string name="pref_skip_back">10</string>
+    <string name="pref_jump">5</string>
+    <!-- values jump or skipcom  -->
+    <string name="pref_prevnext">jump</string>
+    <!-- 0=off, 1=notify, 2=skip   -->
+    <string name="pref_commskip">0</string>
+    <!--  Number of seconds to add to start or end times  -->
+    <string name="pref_commskip_start">0</string>
+    <string name="pref_commskip_end">0</string>
+    <string name="pref_num_cc_chans">2</string>
+    <string name="pref_drag_range">20</string>
+    <string name="pref_drag_accel">3.5</string>
+    <string name="pref_duration_textsize">14</string>
+    <!--    Values airdate or starttime-->
+    <string name="pref_seq">starttime</string>
+    <string name="pref_seq_ascdesc">asc</string>
+    <string name="pref_hide_watched">false</string>
+    <string name="pref_guide_timeslots">8</string>
+    <string name="pref_tweak_ts_search_pkts">2600</string>
+    <string name="pref_land_bottomnav">false</string>
+    <string name="pref_startview">videolist</string>
+    <!--  Used in code but not available to user in Settings-->
+    <string name="pref_video_parental">4</string>
+    <string name="pref_livetv_rowsize">100</string>
+</map>

@@ -151,32 +151,7 @@
     <string name="pref_startview_title">App Startup View</string>
     <string name="pref_guide_title">Program Guide</string>
     <string name="pref_guide_timeslots">Number of half-hour time slots in each guide page</string>
-
-    <string name="sdef_livetv_rowsize" translatable="false">100</string>
-    <string name="sdef_http_port" translatable="false">6544</string>
-    <string name="sdef_video_parental" translatable="false">4</string>
-    <string name="sdef_audio" translatable="false">auto</string>
-    <string name="sdef_video" translatable="false">auto</string>
-    <string name="sdef_skip_fwd" translatable="false">60</string>
-    <string name="sdef_skip_back" translatable="false">10</string>
-    <string name="sdef_tweak_ts_search_pkts" translatable="false">2600</string>
-    <string name="sdef_drag_range" translatable="false">20</string>
-    <string name="sdef_drag_accel" translatable="false">3.5</string>
-    <string name="sdef_duration_textsize" translatable="false">14</string>
-    <!-- 0=off, 1=notify, 2=skip   -->
-    <string name="sdef_commskip" translatable="false">0</string>
-    <!--  Number of seconds to add to start or end times  -->
-    <string name="sdef_commskip_start" translatable="false">0</string>
-    <string name="sdef_commskip_end" translatable="false">0</string>
-    <string name="sdef_num_cc_chans" translatable="false">2</string>
-    <string name="sdef_jump" translatable="false">5</string>
-    <!-- values jump or skipcom  -->
-    <string name="sdef_prevnext" translatable="false">jump</string>
-    <!--    Values airdate or starttime-->
-    <string name="sdef_seq" translatable="false">starttime</string>
-    <string name="sdef_seq_ascdesc" translatable="false">asc</string>
-    <string name="sdef_startview" translatable="false">videolist</string>
-    <string name="sdef_guide_timeslots" translatable="false">8</string>
+    <string name="msg_invalid_num">Invalid Value %1$s for %3$s. Substituting %2$s.</string>
 
     <string name="resume_last">Play from last play position</string>
     <string name="play">Play from start</string>
