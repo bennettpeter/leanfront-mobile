@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">άλμα</string>
   <string name="pref_value_prevnext_comskip">σκακιές</string>
   <string name="pref_title_lists">Επιλογές λίστας προγραμμάτων</string>
-  <string name="pref_seq">Ταξινομίζω</string>
+  <string name="pref_seq">Ταξινόμηση επεισοδίων κατά</string>
+  <string name="pref_multi_seq">Ταξινόμηση πολλαπλών τίτλων κατά</string>
   <string name="pref_seq_orig_airdate">Αρχική ημερομηνία αέρα</string>
   <string name="pref_seq_recorded_date">Ημερομηνία καταγραφής</string>
-  <string name="pref_seq_ascdesc">Ταξινόμηση</string>
+  <string name="pref_seq_ascdesc">Σειρά ταξινόμησης για τα επεισόδια</string>
+  <string name="pref_multi_seq_ascdesc">Σειρά ταξινόμησης για πολλούς τίτλους</string>
   <string name="pref_seq_ascending">Ταξινόμηση</string>
   <string name="pref_seq_descending">Ταξινόμηση φθίνουσας</string>
   <string name="pref_hide_watched">Απόκρυψη προβολών</string>
+  <string name="pref_share_recents">Δημιουργία αντιγράφου ασφαλείας και κοινοποίηση της λίστας «Πρόσφατα προβεβλημένα»</string>
+  <string name="pref_share_recents_desc">Θα δημιουργηθεί αντίγραφο ασφαλείας της λίστας «Πρόσφατα προβεβλημένα» και θα κοινοποιηθεί σε άλλες περιπτώσεις leanfront στο ίδιο σύστημα υποστήριξης.</string>
   <string name="pref_tweaks_title">Προχωρημένος</string>
   <string name="pref_tweaks_desc">Διαβάστε την τεκμηρίωση πριν αλλάξετε τα πακέτα αναζήτησης TS.</string>
   <string name="pref_tweak_ts_search_pkts">Πακέτα αναζήτησης TS (προεπιλογή 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Προβολή εκκίνησης εφαρμογής</string>
   <string name="pref_guide_title">Οδηγός προγράμματος</string>
   <string name="pref_guide_timeslots">Αριθμός χρονοθυρίδων μισής ώρας σε κάθε σελίδα οδηγού</string>
+  <string name="msg_invalid_num">Μη έγκυρη τιμή %1$s για %3$s. Αντικατάσταση με %2$s.</string>
   <string name="resume_last">Παίξτε από την τελευταία θέση παιχνιδιού</string>
   <string name="play">Παίξτε από την αρχή</string>
   <string name="menu_mark_unwatched">Σηματοδοτείται ως ακατέργαστο</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Έξοδος χωρίς αποθήκευση</string>
   <string name="close">Κοντά</string>
   <string name="save">Εκτός</string>
+  <string name="notes_title">Ειδοποίηση</string>
+  <string name="notes_seen">Να μην εμφανιστεί ξανά</string>
 </resources>

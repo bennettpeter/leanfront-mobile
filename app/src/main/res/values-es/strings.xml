@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">saltar</string>
   <string name="pref_value_prevnext_comskip">skipcom</string>
   <string name="pref_title_lists">Opciones de lista de programas</string>
-  <string name="pref_seq">Ordenar por</string>
+  <string name="pref_seq">Ordenar episodios por</string>
+  <string name="pref_multi_seq">Ordenar multitítulos por</string>
   <string name="pref_seq_orig_airdate">Fecha de aire original</string>
   <string name="pref_seq_recorded_date">Fecha registrada</string>
-  <string name="pref_seq_ascdesc">Orden de clasificación</string>
+  <string name="pref_seq_ascdesc">Orden de clasificación de los episodios</string>
+  <string name="pref_multi_seq_ascdesc">Orden de clasificación para varios títulos</string>
   <string name="pref_seq_ascending">Ordenar ascendente</string>
   <string name="pref_seq_descending">Clasificar descendiendo</string>
   <string name="pref_hide_watched">Ocultar programas vistos</string>
+  <string name="pref_share_recents">Hacer una copia de seguridad de la lista «Vistos recientemente» y compartirla</string>
+  <string name="pref_share_recents_desc">Se realizará una copia de seguridad de la lista «Vistos recientemente» y se compartirá con otras instancias de Leanfront en el mismo backend.</string>
   <string name="pref_tweaks_title">Avanzado</string>
   <string name="pref_tweaks_desc">Lea la documentación antes de cambiar los paquetes de búsqueda de TS.</string>
   <string name="pref_tweak_ts_search_pkts">Paquetes de búsqueda TS (predeterminado 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Vista de inicio de la aplicación</string>
   <string name="pref_guide_title">Guía del programa</string>
   <string name="pref_guide_timeslots">Número de franjas horarias de media hora en cada página de la guía</string>
+  <string name="msg_invalid_num">Valor no válido (%1$s) para %3$s. Se sustituirá por %2$s.</string>
   <string name="resume_last">Jugar desde la última posición de juego</string>
   <string name="play">Jugar desde el inicio</string>
   <string name="menu_mark_unwatched">Mark como no</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Salir sin guardar</string>
   <string name="close">Cerca</string>
   <string name="save">Ahorrar</string>
+  <string name="notes_title">Notificaciones</string>
+  <string name="notes_seen">No mostrar de nuevo</string>
 </resources>

@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">hoppe</string>
   <string name="pref_value_prevnext_comskip">Skipcom</string>
   <string name="pref_title_lists">Programlistealternativer</string>
-  <string name="pref_seq">Sorter etter</string>
+  <string name="pref_seq">Sorter episoder etter</string>
+  <string name="pref_multi_seq">Sorter flere titler etter</string>
   <string name="pref_seq_orig_airdate">Original luftdato</string>
   <string name="pref_seq_recorded_date">Registrert dato</string>
-  <string name="pref_seq_ascdesc">Sorter ordre</string>
+  <string name="pref_seq_ascdesc">Sorteringsrekkefølge for episoder</string>
+  <string name="pref_multi_seq_ascdesc">Sorteringsrekkefølge for flere titler</string>
   <string name="pref_seq_ascending">Sorter stigende</string>
   <string name="pref_seq_descending">Sorter nedover</string>
   <string name="pref_hide_watched">Skjul sett programmer</string>
+  <string name="pref_share_recents">Sikkerhetskopier og del listen over nylig viste elementer</string>
+  <string name="pref_share_recents_desc">Listen over nylig viste elementer blir sikkerhetskopiert og delt med andre Leanfront-instanser på samme backend.</string>
   <string name="pref_tweaks_title">Avansert</string>
   <string name="pref_tweaks_desc">Les dokumentasjonen før du endrer TS -søkepakker.</string>
   <string name="pref_tweak_ts_search_pkts">TS -søkepakker (standard 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Appoppstartsvisning</string>
   <string name="pref_guide_title">Programguide</string>
   <string name="pref_guide_timeslots">Antall halvtimes tidsluker på hver guideside</string>
+  <string name="msg_invalid_num">Ugyldig verdi %1$s for %3$s. Setter inn %2$s.</string>
   <string name="resume_last">Spill fra siste lekestilling</string>
   <string name="play">Spill fra start</string>
   <string name="menu_mark_unwatched">Mark som uovertruffen</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Avslutt uten å lagre</string>
   <string name="close">Lukke</string>
   <string name="save">Spare</string>
+  <string name="notes_title">Merknad</string>
+  <string name="notes_seen">Ikke vis igjen</string>
 </resources>

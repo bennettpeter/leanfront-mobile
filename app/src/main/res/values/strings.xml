@@ -131,9 +131,7 @@
     <string name="pref_value_prevnext_comskip">skipcom</string>
     <string name="pref_title_lists">Program List Options</string>
     <string name="pref_seq">Sort Episodes by</string>
-    <string name="pref_seq_multi_desc">Multi-titles refer to the row at the top of each group that contains all programs in the group. When Unchecked Sort By Recorded Date</string>
     <string name="pref_multi_seq">Sort Multi-titles by</string>
-    <string name="pref_multi_seq_desc">Multi-titles refer to when you select the "All" button at the top of a group list and get a page that contains all episodes in the group.</string>
     <string name="pref_seq_orig_airdate">Original Air Date</string>
     <string name="pref_seq_recorded_date">Recorded Date</string>
     <string name="pref_seq_ascdesc">Sort Order for Episodes</string>

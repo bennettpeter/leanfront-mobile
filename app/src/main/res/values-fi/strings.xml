@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">hypätä</string>
   <string name="pref_value_prevnext_comskip">Skipcom</string>
   <string name="pref_title_lists">Ohjelmaluettelon vaihtoehdot</string>
-  <string name="pref_seq">Lajitella</string>
+  <string name="pref_seq">Lajittele jaksot seuraavan mukaan:</string>
+  <string name="pref_multi_seq">Lajittele useita nimikkeitä seuraavan mukaan:</string>
   <string name="pref_seq_orig_airdate">Alkuperäinen ilmapäivä</string>
   <string name="pref_seq_recorded_date">Tallennettu päivämäärä</string>
-  <string name="pref_seq_ascdesc">Lajitella järjestys</string>
+  <string name="pref_seq_ascdesc">Jaksojen lajittelujärjestys</string>
+  <string name="pref_multi_seq_ascdesc">Lajittelujärjestys useille nimikkeille</string>
   <string name="pref_seq_ascending">Lajitella nouseva</string>
   <string name="pref_seq_descending">Lajitella</string>
   <string name="pref_hide_watched">Piilota katsotut ohjelmat</string>
+  <string name="pref_share_recents">Varmuuskopioi ja jaa Viimeksi katsotut -luettelo</string>
+  <string name="pref_share_recents_desc">Äskettäin katsotut -luettelosta otetaan varmuuskopio ja se jaetaan muiden samassa taustajärjestelmässä olevien Leanfront-instanssien kanssa.</string>
   <string name="pref_tweaks_title">Edistynyt</string>
   <string name="pref_tweaks_desc">Lue asiakirjat ennen TS -hakupakettien vaihtamista.</string>
   <string name="pref_tweak_ts_search_pkts">TS -hakupaketit (oletus 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Sovelluksen käynnistysnäkymä</string>
   <string name="pref_guide_title">Ohjelmaopas</string>
   <string name="pref_guide_timeslots">Puolen tunnin aikavälit kullakin opassivulla</string>
+  <string name="msg_invalid_num">Virheellinen arvo %1$s kohteelle %3$s. Korvataan arvolla %2$s.</string>
   <string name="resume_last">Pelata viimeisimmästä pelialueesta</string>
   <string name="play">Pelaaminen alusta alkaen</string>
   <string name="menu_mark_unwatched">Merkitä</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Poistu tallentamatta</string>
   <string name="close">Lähellä</string>
   <string name="save">Tallentaa</string>
+  <string name="notes_title">Notice</string>
+  <string name="notes_seen">Älä näytä uudelleen</string>
 </resources>

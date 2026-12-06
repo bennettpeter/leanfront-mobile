@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">skok</string>
   <string name="pref_value_prevnext_comskip">Skipcom</string>
   <string name="pref_title_lists">Opcje listy programów</string>
-  <string name="pref_seq">Sortować</string>
+  <string name="pref_seq">Sortuj odcinki według</string>
+  <string name="pref_multi_seq">Sortuj pozycje wielotytułowe według</string>
   <string name="pref_seq_orig_airdate">Oryginalna data powietrza</string>
   <string name="pref_seq_recorded_date">Nagrana data</string>
-  <string name="pref_seq_ascdesc">Sortować zamówienie</string>
+  <string name="pref_seq_ascdesc">Kolejność sortowania odcinków</string>
+  <string name="pref_multi_seq_ascdesc">Kolejność sortowania dla wielu tytułów</string>
   <string name="pref_seq_ascending">Sortować rosnące</string>
   <string name="pref_seq_descending">Sortować schodzenie</string>
   <string name="pref_hide_watched">Ukryj oglądane programy</string>
+  <string name="pref_share_recents">Utwórz kopię zapasową listy „Ostatnio oglądane” i udostępnij ją</string>
+  <string name="pref_share_recents_desc">Lista „Ostatnio oglądane” zostanie utworzona w kopii zapasowej i udostępniona innym instancjom Leanfront na tym samym zapleczu.</string>
   <string name="pref_tweaks_title">Zaawansowany</string>
   <string name="pref_tweaks_desc">Przeczytaj dokumentację przed zmianą pakietów wyszukiwania TS.</string>
   <string name="pref_tweak_ts_search_pkts">Pakiety wyszukiwania TS (domyślnie 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Widok uruchamiania aplikacji</string>
   <string name="pref_guide_title">Przewodnik po programie</string>
   <string name="pref_guide_timeslots">Liczba półgodzinnych przedziałów czasowych na każdej stronie przewodnika</string>
+  <string name="msg_invalid_num">Nieprawidłowa wartość %1$s dla %3$s. Zastępowanie %2$s.</string>
   <string name="resume_last">Graj z ostatniej pozycji gry</string>
   <string name="play">Grać od początku</string>
   <string name="menu_mark_unwatched">Znak jako nieuczciony</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Wyjdź bez zapisywania</string>
   <string name="close">Zamknąć</string>
   <string name="save">Ratować</string>
+  <string name="notes_title">Powiadomienie</string>
+  <string name="notes_seen">Nie pokazuj ponownie</string>
 </resources>

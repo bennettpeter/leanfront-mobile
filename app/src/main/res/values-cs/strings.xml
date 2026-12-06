@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">skok</string>
   <string name="pref_value_prevnext_comskip">Skipcom</string>
   <string name="pref_title_lists">Možnosti seznamu programů</string>
-  <string name="pref_seq">Třídit</string>
+  <string name="pref_seq">Seřadit epizody podle</string>
+  <string name="pref_multi_seq">Seřadit více titulů podle</string>
   <string name="pref_seq_orig_airdate">Původní datum vzduchu</string>
   <string name="pref_seq_recorded_date">Zaznamenané datum</string>
-  <string name="pref_seq_ascdesc">Sřídněte pořadí</string>
+  <string name="pref_seq_ascdesc">Pořadí řazení epizod</string>
+  <string name="pref_multi_seq_ascdesc">Pořadí řazení pro více názvů</string>
   <string name="pref_seq_ascending">Třídit vzestup</string>
   <string name="pref_seq_descending">Třídit klesání</string>
   <string name="pref_hide_watched">Skrýt sledované pořady</string>
+  <string name="pref_share_recents">Zálohovat a sdílet seznam naposledy zobrazených položek</string>
+  <string name="pref_share_recents_desc">Seznam Naposledy zobrazené bude zálohován a sdílen s ostatními instancemi Leanfront na stejném backendu.</string>
   <string name="pref_tweaks_title">Moderní</string>
   <string name="pref_tweaks_desc">Před změnou paketů vyhledávání TS si prosím přečtěte dokumentaci.</string>
   <string name="pref_tweak_ts_search_pkts">TS vyhledávací pakety (výchozí 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Zobrazení při spuštění aplikace</string>
   <string name="pref_guide_title">Programový průvodce</string>
   <string name="pref_guide_timeslots">Počet půlhodinových časových úseků na každé stránce průvodce</string>
+  <string name="msg_invalid_num">Neplatná hodnota %1$s pro %3$s. Nahrazuje se hodnotou %2$s.</string>
   <string name="resume_last">Hrajte z poslední hry</string>
   <string name="play">Hrajte od začátku</string>
   <string name="menu_mark_unwatched">Mark As Unhethed</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Ukončit bez uložení</string>
   <string name="close">Blízko</string>
   <string name="save">Uložit</string>
+  <string name="notes_title">Upozornění</string>
+  <string name="notes_seen">"Příště již nezobrazovat"</string>
 </resources>

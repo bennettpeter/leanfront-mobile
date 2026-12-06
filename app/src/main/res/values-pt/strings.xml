@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">pular</string>
   <string name="pref_value_prevnext_comskip">Skipcom</string>
   <string name="pref_title_lists">Opções da lista de programas</string>
-  <string name="pref_seq">Ordenar por</string>
+  <string name="pref_seq">Ordenar episódios por</string>
+  <string name="pref_multi_seq">Ordenar vários títulos por</string>
   <string name="pref_seq_orig_airdate">Data do ar original</string>
   <string name="pref_seq_recorded_date">Data registrada</string>
-  <string name="pref_seq_ascdesc">Ordem de classificação</string>
+  <string name="pref_seq_ascdesc">Ordem de classificação dos episódios</string>
+  <string name="pref_multi_seq_ascdesc">Ordem de classificação para vários títulos</string>
   <string name="pref_seq_ascending">Classificar ascendente</string>
   <string name="pref_seq_descending">Classificar descendo</string>
   <string name="pref_hide_watched">Ocultar programas assistidos</string>
+  <string name="pref_share_recents">Fazer cópia de segurança e partilhar a lista de vistos recentemente</string>
+  <string name="pref_share_recents_desc">A lista Vistos recentemente será submetida a backup e partilhada com outras instâncias Leanfront no mesmo back-end.</string>
   <string name="pref_tweaks_title">Avançado</string>
   <string name="pref_tweaks_desc">Leia a documentação antes de alterar os pacotes de pesquisa do TS.</string>
   <string name="pref_tweak_ts_search_pkts">Pacotes de pesquisa TS (padrão 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Visualização de inicialização do aplicativo</string>
   <string name="pref_guide_title">Guia do Programa</string>
   <string name="pref_guide_timeslots">Número de intervalos de meia hora em cada página do guia</string>
+  <string name="msg_invalid_num">Valor inválido %1$s para %3$s. A substituir %2$s.</string>
   <string name="resume_last">Jogue da última posição de jogo</string>
   <string name="play">Jogue desde o início</string>
   <string name="menu_mark_unwatched">Marque como não acumulado</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Sair sem salvar</string>
   <string name="close">Fechar</string>
   <string name="save">Salvar</string>
+  <string name="notes_title">Aviso</string>
+  <string name="notes_seen">Não voltar a aparecer</string>
 </resources>

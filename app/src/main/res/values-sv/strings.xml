@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">hoppa</string>
   <string name="pref_value_prevnext_comskip">skipcom</string>
   <string name="pref_title_lists">Programlistalternativ</string>
-  <string name="pref_seq">Sortera förbi</string>
+  <string name="pref_seq">Sortera avsnitt efter</string>
+  <string name="pref_multi_seq">Sortera flera titlar efter</string>
   <string name="pref_seq_orig_airdate">Original luftdatum</string>
   <string name="pref_seq_recorded_date">Inspelat datum</string>
-  <string name="pref_seq_ascdesc">Sortering</string>
+  <string name="pref_seq_ascdesc">Sorteringsordning för avsnitt</string>
+  <string name="pref_multi_seq_ascdesc">Sorteringsordning för flera titlar</string>
   <string name="pref_seq_ascending">Sortera stigande</string>
   <string name="pref_seq_descending">Sortera fallande</string>
   <string name="pref_hide_watched">Dölj sedda program</string>
+  <string name="pref_share_recents">Säkerhetskopiera och dela listan Senast visade</string>
+  <string name="pref_share_recents_desc">Listan över nyligen visade kommer att säkerhetskopieras och delas med andra Leanfront-instanser på samma backend.</string>
   <string name="pref_tweaks_title">Avancerad</string>
   <string name="pref_tweaks_desc">Läs dokumentationen innan du ändrar TS -sökpaket.</string>
   <string name="pref_tweak_ts_search_pkts">TS -sökpaket (standard 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Appstartvy</string>
   <string name="pref_guide_title">Programguide</string>
   <string name="pref_guide_timeslots">Antalet halvtimmestider på varje guidesida</string>
+  <string name="msg_invalid_num">Ogiltigt värde %1$s för %3$s. Ersätter %2$s.</string>
   <string name="resume_last">Spela från sista spelpositionen</string>
   <string name="play">Spela från Start</string>
   <string name="menu_mark_unwatched">Markera som oönskat</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Avsluta utan att spara</string>
   <string name="close">Nära</string>
   <string name="save">Spara</string>
+  <string name="notes_title">Meddelande</string>
+  <string name="notes_seen">Vissa inte igen</string>
 </resources>

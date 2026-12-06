@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">springen</string>
   <string name="pref_value_prevnext_comskip">Skipcom</string>
   <string name="pref_title_lists">Programmlistenoptionen</string>
-  <string name="pref_seq">Sortieren</string>
+  <string name="pref_seq">Folgen sortieren nach</string>
+  <string name="pref_multi_seq">Mehrfachtitel sortieren nach</string>
   <string name="pref_seq_orig_airdate">Originalluftdatum</string>
   <string name="pref_seq_recorded_date">Datum aufgenommen</string>
-  <string name="pref_seq_ascdesc">Sortieren Sie die Reihenfolge</string>
+  <string name="pref_seq_ascdesc">Sortierreihenfolge für Folgen</string>
+  <string name="pref_multi_seq_ascdesc">Sortierreihenfolge für mehrere Titel</string>
   <string name="pref_seq_ascending">Sortieren aufsteigend</string>
   <string name="pref_seq_descending">Sortieren absteigend</string>
   <string name="pref_hide_watched">Gesehene Sendungen ausblenden</string>
+  <string name="pref_share_recents">Liste „Kürzlich angesehen“ sichern und teilen</string>
+  <string name="pref_share_recents_desc">Die Liste „Zuletzt angesehen“ wird gesichert und mit anderen Leanfront-Instanzen auf demselben Backend geteilt.</string>
   <string name="pref_tweaks_title">Fortschrittlich</string>
   <string name="pref_tweaks_desc">Bitte lesen Sie die Dokumentation, bevor Sie die TS -Suchpakete ändern.</string>
   <string name="pref_tweak_ts_search_pkts">TS -Suchpakete (Standard 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">App-Startansicht</string>
   <string name="pref_guide_title">Programm</string>
   <string name="pref_guide_timeslots">Anzahl der halbstündigen Zeitfenster auf jeder Leitfadenseite</string>
+  <string name="msg_invalid_num">Ungültiger Wert %1$s für %3$s. %2$s wird ersetzt.</string>
   <string name="resume_last">Spielen Sie von der letzten Spielposition ab</string>
   <string name="play">Von Anfang an spielen</string>
   <string name="menu_mark_unwatched">Markieren Sie als ungefolgt</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Beenden ohne Speichern</string>
   <string name="close">Schließen</string>
   <string name="save">Speichern</string>
+  <string name="notes_title">Hinweis</string>
+  <string name="notes_seen">Nicht mehr anzeigen</string>
 </resources>

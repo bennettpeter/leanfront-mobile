@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">saut</string>
   <string name="pref_value_prevnext_comskip">skipcom</string>
   <string name="pref_title_lists">Options de liste de programmes</string>
-  <string name="pref_seq">Trier par</string>
+  <string name="pref_seq">Trier les épisodes par</string>
+  <string name="pref_multi_seq">Trier les titres multiples par</string>
   <string name="pref_seq_orig_airdate">Date d\'air d\'origine</string>
   <string name="pref_seq_recorded_date">Date enregistrée</string>
-  <string name="pref_seq_ascdesc">Tri</string>
+  <string name="pref_seq_ascdesc">Ordre de tri des épisodes</string>
+  <string name="pref_multi_seq_ascdesc">Ordre de tri pour les titres multiples</string>
   <string name="pref_seq_ascending">Tri ascendant</string>
   <string name="pref_seq_descending">Trier descendant</string>
   <string name="pref_hide_watched">Masquer les émissions regardées</string>
+  <string name="pref_share_recents">Sauvegarder et partager la liste des articles récemment consultés</string>
+  <string name="pref_share_recents_desc">La liste des éléments récemment consultés sera sauvegardée et partagée avec d’autres instances Leanfront sur le même backend.</string>
   <string name="pref_tweaks_title">Avancé</string>
   <string name="pref_tweaks_desc">Veuillez lire la documentation avant de modifier les paquets de recherche TS.</string>
   <string name="pref_tweak_ts_search_pkts">Paquets de recherche TS (par défaut 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Vue de démarrage de l\'application</string>
   <string name="pref_guide_title">Guide du programme</string>
   <string name="pref_guide_timeslots">Nombre de plages horaires d\'une demi-heure dans chaque page du guide</string>
+  <string name="msg_invalid_num">Valeur %1$s non valide pour %3$s. Remplacement par %2$s.</string>
   <string name="resume_last">Jouer de la dernière position de jeu</string>
   <string name="play">Jouer depuis le début</string>
   <string name="menu_mark_unwatched">Marquez comme non fixé</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Quitter sans sauvegarder</string>
   <string name="close">Fermer</string>
   <string name="save">Sauvegarder</string>
+  <string name="notes_title">Avis</string>
+  <string name="notes_seen">Ne pas montrer à nouveau</string>
 </resources>

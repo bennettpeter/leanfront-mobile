@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">springen</string>
   <string name="pref_value_prevnext_comskip">Skipcom</string>
   <string name="pref_title_lists">Opties voor programmalijsten</string>
-  <string name="pref_seq">Sorteren</string>
+  <string name="pref_seq">Afleveringen sorteren op</string>
+  <string name="pref_multi_seq">Meerdere titels sorteren op</string>
   <string name="pref_seq_orig_airdate">Originele luchtdatum</string>
   <string name="pref_seq_recorded_date">Opgenomen datum</string>
-  <string name="pref_seq_ascdesc">Sorteer volgorde</string>
+  <string name="pref_seq_ascdesc">Sorteervolgorde voor afleveringen</string>
+  <string name="pref_multi_seq_ascdesc">Sorteervolgorde voor meerdere titels</string>
   <string name="pref_seq_ascending">Sorteer stijgende</string>
   <string name="pref_seq_descending">Sorteren dalen</string>
   <string name="pref_hide_watched">Verberg bekeken programma\'s</string>
+  <string name="pref_share_recents">Lijst met recent bekeken items back-uppen en delen</string>
+  <string name="pref_share_recents_desc">De lijst Recent bekeken wordt geback-upt en gedeeld met andere Leanfront-instanties op dezelfde backend.</string>
   <string name="pref_tweaks_title">Geavanceerd</string>
   <string name="pref_tweaks_desc">Lees de documentatie voordat u TS -zoekpakketten wijzigt.</string>
   <string name="pref_tweak_ts_search_pkts">Ts zoekpakketten (standaard 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">App-opstartweergave</string>
   <string name="pref_guide_title">Programmagids</string>
   <string name="pref_guide_timeslots">Aantal tijdvakken van een half uur op elke gidspagina</string>
+  <string name="msg_invalid_num">Ongeldige waarde %1$s voor %3$s. Vervangen door %2$s.</string>
   <string name="resume_last">Speel vanuit de laatste speelpositie</string>
   <string name="play">Speel vanaf het begin</string>
   <string name="menu_mark_unwatched">Markeer als niet -uitgesproken</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Afsluiten zonder op te slaan</string>
   <string name="close">Dichtbij</string>
   <string name="save">Redden</string>
+  <string name="notes_title">Kennisgeving</string>
+  <string name="notes_seen">Niet meer laten zien</string>
 </resources>

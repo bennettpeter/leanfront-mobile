@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">spring</string>
   <string name="pref_value_prevnext_comskip">skipcom</string>
   <string name="pref_title_lists">Programlysopsies</string>
-  <string name="pref_seq">Sorteer deur</string>
+  <string name="pref_seq">Sorteer episodes volgens</string>
+  <string name="pref_multi_seq">Sorteer Multititels volgens</string>
   <string name="pref_seq_orig_airdate">Oorspronklike lugdatum</string>
   <string name="pref_seq_recorded_date">Opgeneem datum</string>
-  <string name="pref_seq_ascdesc">Sorteer bestelling</string>
+  <string name="pref_seq_ascdesc">Sorteervolgorde vir episodes</string>
+  <string name="pref_multi_seq_ascdesc">Sorteervolgorde vir veelvuldige titels</string>
   <string name="pref_seq_ascending">Sorteer stygend</string>
   <string name="pref_seq_descending">Sorteer dalend</string>
   <string name="pref_hide_watched">Versteek gekykte programme</string>
+  <string name="pref_share_recents">Rugsteun en deel die lys van onlangs besigtig</string>
+  <string name="pref_share_recents_desc">Die lys van onlangs-bekyk sal gerugsteun en met ander Leanfront-instansies op dieselfde agterkant gedeel word.</string>
   <string name="pref_tweaks_title">Gevorderd</string>
   <string name="pref_tweaks_desc">Lees die dokumentasie voordat u TS -soekpakkies verander.</string>
   <string name="pref_tweak_ts_search_pkts">TS -soekpakkies (standaard 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">App opstart-aansig</string>
   <string name="pref_guide_title">Programgids</string>
   <string name="pref_guide_timeslots">Aantal halfuur-tydgleuwe in elke gidsbladsy</string>
+  <string name="msg_invalid_num">Ongeldige waarde %1$s vir %3$s. Vervang met %2$s.</string>
   <string name="resume_last">Speel uit die laaste speelposisie</string>
   <string name="play">Speel van die begin af</string>
   <string name="menu_mark_unwatched">Merk so onbewustelik</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Verlaat sonder om te stoor</string>
   <string name="close">Maak toe</string>
   <string name="save">Stoor</string>
+  <string name="notes_title">vul die ontbrekende no</string>
+  <string name="notes_seen">Moenie hierdie weer wys nie</string>
 </resources>

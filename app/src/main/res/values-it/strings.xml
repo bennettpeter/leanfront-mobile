@@ -107,13 +107,17 @@
   <string name="pref_value_prevnext_jump">salto</string>
   <string name="pref_value_prevnext_comskip">skipcom</string>
   <string name="pref_title_lists">Opzioni dell\'elenco dei programmi</string>
-  <string name="pref_seq">Ordinare da</string>
+  <string name="pref_seq">Ordina episodi per</string>
+  <string name="pref_multi_seq">Ordina i titoli multipli per</string>
   <string name="pref_seq_orig_airdate">Data dell\'aria originale</string>
   <string name="pref_seq_recorded_date">Data registrata</string>
-  <string name="pref_seq_ascdesc">Ordina l\'ordine</string>
+  <string name="pref_seq_ascdesc">Criterio di ordinamento per gli episodi</string>
+  <string name="pref_multi_seq_ascdesc">Ordine di classificazione per titoli multipli</string>
   <string name="pref_seq_ascending">Ordinare ascendente</string>
   <string name="pref_seq_descending">Ordina la discendenza</string>
   <string name="pref_hide_watched">Nascondi gli spettacoli guardati</string>
+  <string name="pref_share_recents">Esegui il backup e condividi l\'elenco degli articoli visualizzati di recente</string>
+  <string name="pref_share_recents_desc">L\'elenco dei contenuti visualizzati di recente verrà sottoposto a backup e condiviso con altre istanze di Leanfront sullo stesso back-end.</string>
   <string name="pref_tweaks_title">Avanzato</string>
   <string name="pref_tweaks_desc">Si prega di leggere la documentazione prima di modificare i pacchetti di ricerca TS.</string>
   <string name="pref_tweak_ts_search_pkts">Pacchetti di ricerca TS (predefinito 2600)</string>
@@ -126,6 +130,7 @@
   <string name="pref_startview_title">Visualizzazione avvio app</string>
   <string name="pref_guide_title">Guida al programma</string>
   <string name="pref_guide_timeslots">Numero di fasce orarie di mezz\'ora in ciascuna pagina della guida</string>
+  <string name="msg_invalid_num">Valore %1$s non valido per %3$s. Sostituzione con %2$s.</string>
   <string name="resume_last">Gioca dall\'ultima posizione di gioco</string>
   <string name="play">Gioca dall\'inizio</string>
   <string name="menu_mark_unwatched">Segna come nonostante</string>
@@ -231,4 +236,6 @@
   <string name="menu_exit_nosave">Esci senza salvare</string>
   <string name="close">Vicino</string>
   <string name="save">Salva</string>
+  <string name="notes_title">Osserva</string>
+  <string name="notes_seen">Non mostrare più</string>
 </resources>
