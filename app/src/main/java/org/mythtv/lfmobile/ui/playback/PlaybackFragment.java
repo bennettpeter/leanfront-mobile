@@ -26,6 +26,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.media3.common.C;
+import androidx.media3.common.Format;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.UnstableApi;
@@ -41,6 +42,8 @@ import androidx.media3.exoplayer.source.MergingMediaSource;
 import androidx.media3.exoplayer.source.ProgressiveMediaSource;
 import androidx.media3.exoplayer.source.SampleQueue;
 import androidx.media3.exoplayer.source.SingleSampleMediaSource;
+import androidx.media3.extractor.DefaultExtractorsFactory;
+import androidx.media3.extractor.ts.TsExtractor;
 import androidx.media3.ui.AspectRatioFrameLayout;
 import androidx.media3.ui.DefaultTimeBar;
 
@@ -68,11 +71,11 @@ import org.mythtv.lfmobile.data.MythHttpDataSource;
 import org.mythtv.lfmobile.data.Settings;
 import org.mythtv.lfmobile.data.Video;
 import org.mythtv.lfmobile.databinding.FragmentPlaybackBinding;
-import org.mythtv.lfmobile.player.MyExtractorsFactory;
 import org.mythtv.lfmobile.player.MyRenderersFactory;
 
 import java.util.ArrayList;
 import java.util.Formatter;
+import java.util.List;
 import java.util.Locale;
 
 
@@ -395,7 +398,18 @@ public class PlaybackFragment extends Fragment {
         viewModel.playerEventListener = new PlaybackViewModel.PlayerEventListener(viewModel);
         viewModel.player.addListener(viewModel.playerEventListener);
         MediaItem mediaItem = MediaItem.fromUri(viewModel.video.videoUrl);
-        MyExtractorsFactory extFactory = new MyExtractorsFactory();
+        List<Format> closedCaptionFormats = new ArrayList<>();
+        int num = Settings.getInt("pref_num_cc_chans");
+        for (int ccnum = 1 ; ccnum <= num; ccnum++)
+            closedCaptionFormats.add(
+                    new Format.Builder()
+                            .setAccessibilityChannel(ccnum)
+                            .setSampleMimeType(MimeTypes.APPLICATION_CEA608)
+                            .build());
+        DefaultExtractorsFactory extFactory = new DefaultExtractorsFactory()
+                .setTsSubtitleFormats(closedCaptionFormats)
+                .setTsExtractorTimestampSearchBytes(
+                        Settings.getInt("pref_tweak_ts_search_pkts") * TsExtractor.TS_PACKET_SIZE);
         viewModel.fillTables();
         String userAgent = Util.getUserAgent(requireActivity(), "PlaybackViewModel");
         DataSource.Factory dsFactory = new MythHttpDataSource.Factory(userAgent);

@@ -154,9 +154,35 @@
             android:dialogTitle="@string/pref_seq_ascdesc"
             android:entryValues="@array/ascdesc_values"/>
 
+<!--        <ListPreference-->
+<!--            android:selectable="false"-->
+<!--            android:persistent="false"-->
+<!--            android:summary="@string/pref_multi_seq_desc" />-->
+
+        <ListPreference
+            android:key="pref_multi_seq"
+            android:title="@string/pref_multi_seq"
+            android:entries="@array/seq_pref_entries"
+            app:useSimpleSummaryProvider="true"
+            android:dialogTitle="@string/pref_multi_seq"
+            android:entryValues="@array/seq_values"/>
+
+        <ListPreference
+            android:key="pref_multi_seq_ascdesc"
+            android:title="@string/pref_multi_seq_ascdesc"
+            android:entries="@array/ascdesc_pref_entries"
+            app:useSimpleSummaryProvider="true"
+            android:dialogTitle="@string/pref_multi_seq_ascdesc"
+            android:entryValues="@array/ascdesc_values"/>
+
         <SwitchPreference
             android:key="pref_hide_watched"
             android:title="@string/pref_hide_watched"/>
+
+        <SwitchPreference
+            android:key="pref_share_recents"
+            android:title="@string/pref_share_recents"
+            android:summary="@string/pref_share_recents_desc"/>
 
     </PreferenceCategory>
 

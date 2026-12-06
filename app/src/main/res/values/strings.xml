@@ -130,13 +130,19 @@
     <string name="pref_value_prevnext_jump">jump</string>
     <string name="pref_value_prevnext_comskip">skipcom</string>
     <string name="pref_title_lists">Program List Options</string>
-    <string name="pref_seq">Sort by</string>
+    <string name="pref_seq">Sort Episodes by</string>
+    <string name="pref_seq_multi_desc">Multi-titles refer to the row at the top of each group that contains all programs in the group. When Unchecked Sort By Recorded Date</string>
+    <string name="pref_multi_seq">Sort Multi-titles by</string>
+    <string name="pref_multi_seq_desc">Multi-titles refer to when you select the "All" button at the top of a group list and get a page that contains all episodes in the group.</string>
     <string name="pref_seq_orig_airdate">Original Air Date</string>
     <string name="pref_seq_recorded_date">Recorded Date</string>
-    <string name="pref_seq_ascdesc">Sort Order</string>
+    <string name="pref_seq_ascdesc">Sort Order for Episodes</string>
+    <string name="pref_multi_seq_ascdesc">Sort Order for Multi-titles</string>
     <string name="pref_seq_ascending">Sort Ascending</string>
     <string name="pref_seq_descending">Sort Descending</string>
     <string name="pref_hide_watched">Hide Watched Shows</string>
+    <string name="pref_share_recents">Backup and share Recently Viewed List</string>
+    <string name="pref_share_recents_desc">The Recently Viewed list will be backed up and shared with other leanfront instances on the same backend.</string>
 
     <string name="pref_tweaks_title">Advanced</string>
     <string name="pref_tweaks_desc">Please read the documentation before changing TS Search Packets.</string>
@@ -282,4 +288,9 @@
     <string name="demo_ip" translatable="false">73.17.82.146</string>
     <string name="demo_user" translatable="false">VQKV14ZANH</string>
     <string name="demo_pswd" translatable="false">I62HEZWFJH</string>
+
+    <!--  Release Notes  -->
+    <string name="notes_title">Notice</string>
+    <string name="notes_seen">Do not show again</string>
+
 </resources>

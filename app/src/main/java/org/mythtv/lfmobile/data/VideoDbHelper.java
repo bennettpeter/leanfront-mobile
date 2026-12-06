@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteConstraintException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import org.mythtv.lfmobile.MyApplication;
 import org.mythtv.lfmobile.data.VideoContract.VideoEntry;
 import org.mythtv.lfmobile.data.VideoContract.StatusEntry;
 
@@ -31,12 +32,12 @@ public class VideoDbHelper extends SQLiteOpenHelper {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
-    public static synchronized VideoDbHelper getInstance(Context context) {
+    public static synchronized VideoDbHelper getInstance() {
         // Use the application context, which will ensure that you
         // don't accidentally leak an Activity's context.
         // See this article for more information: http://bit.ly/6LRzfx
         if (mInstance == null) {
-            mInstance = new VideoDbHelper(context.getApplicationContext());
+            mInstance = new VideoDbHelper(MyApplication.getAppContext());
         }
         return mInstance;
     }

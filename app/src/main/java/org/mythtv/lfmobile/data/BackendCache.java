@@ -2,6 +2,8 @@ package org.mythtv.lfmobile.data;
 
 import android.content.SharedPreferences;
 
+import org.mythtv.lfmobile.MainActivity;
+import org.mythtv.lfmobile.MainActivityModel;
 import org.mythtv.lfmobile.MyApplication;
 import org.mythtv.lfmobile.R;
 
@@ -73,11 +75,22 @@ public class BackendCache implements AsyncBackendCall.OnBackendCallListener {
             if (ipAddress.indexOf(':') > -1 && ipAddress.charAt(0)!= '[')
                 ipAddress = "[" + ipAddress + "]";
             if (ipAddress.equals(demoName)) {
-                ipAddress =  MyApplication.getAppContext().getString(R.string.demo_ip);
-                SharedPreferences.Editor editor = Settings.getEditor();
-                Settings.putString(editor,"pref_backend_userid", MyApplication.getAppContext().getString(R.string.demo_user));
-                Settings.putString(editor,"pref_backend_passwd", MyApplication.getAppContext().getString(R.string.demo_pswd));
-                editor.commit();
+                if (!MainActivityModel.getInstance().fetchTask.isComplete()) {
+                    try {
+                        Thread.sleep(500);
+                    } catch (InterruptedException ignored) {
+                    }
+                }
+                if (MainActivityModel.getInstance().fetchTask.isSuccessful()) {
+                    ipAddress = MyApplication.singleton.firebaseRemoteConfig.getString("demo_ip");
+                    SharedPreferences.Editor editor = Settings.getEditor();
+                    Settings.putString(editor, "pref_backend_userid",
+                            MyApplication.singleton.firebaseRemoteConfig.getString("demo_user"));
+                    Settings.putString(editor, "pref_backend_passwd",
+                            MyApplication.singleton.firebaseRemoteConfig.getString("demo_pswd"));
+                    editor.commit();
+                }
+
             }
         }
         return ipAddress;

@@ -77,6 +77,6 @@ public class Action {
     public static final int TESTURL                = 73;
     public static final int VIDEO_WSDL             = 75;
     public static final int DELETE_VIDEO           = 76;
-
+    public static final int GET_UUID               = 77;
 
 }

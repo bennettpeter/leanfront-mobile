@@ -100,9 +100,8 @@ public class VideoListModel extends ViewModel {
     }
     private void loadRecGroupList() {
         recGroups.clear();
-        Context context = MyApplication.getAppContext();
         // Load only a list of unique recgroups
-        VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+        VideoDbHelper dbh = VideoDbHelper.getInstance();
         SQLiteDatabase db = dbh.getReadableDatabase();
         if (db == null)
             return;
@@ -166,8 +165,7 @@ public class VideoListModel extends ViewModel {
             videoList.add(video);
         }
         // Load only a list of unique titles
-        Context context = MyApplication.getAppContext();
-        VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+        VideoDbHelper dbh = VideoDbHelper.getInstance();
         SQLiteDatabase db = dbh.getReadableDatabase();
         if (db == null)
             return;
@@ -225,11 +223,9 @@ public class VideoListModel extends ViewModel {
         this.title = title;
     }
 
-    @SuppressWarnings("ExtractMethodRecommender")
     private void loadTitle() {
         videoList.clear();
-        Context context = MyApplication.getAppContext();
-        VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+        VideoDbHelper dbh = VideoDbHelper.getInstance();
         SQLiteDatabase db = dbh.getReadableDatabase();
         if (db == null)
             return;
@@ -251,18 +247,20 @@ public class VideoListModel extends ViewModel {
             sql.append("AND recgroup = ? ");
             parms.add(recGroup);
         }
+        String ascdesc;
+        String sort;
         if (allTitle.equals(title)) {
+            ascdesc = Settings.getString("pref_multi_seq_ascdesc");
+            sort = Settings.getString("pref_multi_seq");
             if (listingGroup == R.id.recents_group)
                 sql.append("AND show_recent = 1 ");
         } else {
+            ascdesc = Settings.getString("pref_seq_ascdesc");
+            sort = Settings.getString("pref_seq");
             sql.append("AND title = ? ");
             parms.add(title);
         }
-        String ascdesc = Settings.getString("pref_seq_ascdesc");
-        String sort = Settings.getString("pref_seq");
         sql.append("ORDER BY ");
-        if (listingGroup == R.id.recents_group)
-            sql.append("CASE show_recent WHEN 1 THEN last_used ELSE 0 END DESC, ");
         sql.append(sort).append(" ").append(ascdesc);
         if ("airdate".equals(sort))
             sql.append(", ")
@@ -315,8 +313,7 @@ public class VideoListModel extends ViewModel {
         // input dir is a subdirectory of the current videoPath
     private void loadVideos() {
         videoList.clear();
-        Context context = MyApplication.getAppContext();
-        VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+        VideoDbHelper dbh = VideoDbHelper.getInstance();
         SQLiteDatabase db = dbh.getReadableDatabase();
         if (db == null)
             return;

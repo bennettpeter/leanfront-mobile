@@ -2,11 +2,14 @@ package org.mythtv.lfmobile;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.JsonReader;
+import android.util.JsonToken;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.Menu;
@@ -18,6 +21,7 @@ import com.google.android.material.navigation.NavigationView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.NavGraph;
@@ -39,6 +43,9 @@ import java.io.FileInputStream;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.Reader;
+import java.io.StringReader;
+import java.util.ArrayList;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class MainActivity extends AppCompatActivity {
@@ -68,8 +75,10 @@ public class MainActivity extends AppCompatActivity {
     public static final String LIST_VIDEOPATH = "LIST_VIDEOPATH";
     public static final String LIST_LISTGROUP = "LIST_LISTGROUP";
     public static final String RESUME_NAVITEM = "RESUME_NAVITEM";
+    public static final String SUPPRESS_NOTES = "SUPPRESS_NOTES";
     private static final String TAG = "lfm";
     private static final String CLASS = "MainActivity";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,8 +86,8 @@ public class MainActivity extends AppCompatActivity {
         Resources res = getResources();
         views = res.getStringArray(R.array.startview_pref_values);
         model = new ViewModelProvider(this).get(MainActivityModel.class);
-        MainActivityModel.instance = model;
         deployAssetFile();
+        MainActivityModel.prefsReady = true;
         ActivityMainBinding binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(mainView = binding.getRoot());
         setSupportActionBar(binding.appBarMain.toolbar);
@@ -96,6 +105,7 @@ public class MainActivity extends AppCompatActivity {
             if (resumeNav > 0)
                 handler.postDelayed(
                         () -> navController.navigate(resumeNav), 100);
+            model.notesShown = intent.getBooleanExtra(SUPPRESS_NOTES,false);
             model.startupDone = true;
         }
         NavigationView navigationView = binding.navView;
@@ -144,6 +154,10 @@ public class MainActivity extends AppCompatActivity {
         });
         binding.appBarMain.toolbar.setTitleTextAppearance(this,R.style.ToolbarTitleText);
         binding.appBarMain.toolbar.setSubtitleTextAppearance(this,R.style.ToolbarSubtitleText);
+        if (! model.notesShown) {
+            showNotes();
+            model.notesShown = true;
+        }
     }
 
     static void deployAssetFile() {
@@ -195,6 +209,132 @@ public class MainActivity extends AppCompatActivity {
         startupView = navItems[ix];
     }
 
+    // Notes dialog that comes up when you start for the first time.
+    // To advise users of new features etc.
+    void showNotes() {
+        handler.postDelayed( () -> {
+            if (model.fetchTask.isSuccessful()) {
+                String msgJson = MyApplication.singleton.firebaseRemoteConfig.getString("message");
+                if (!msgJson.isEmpty()) {
+                    int msgVersion = Settings.getInt("pref_msg_version");
+                    ArrayList<String> msgText = new ArrayList<>();
+                    int maxSeq = parseMessages(msgJson, msgText, msgVersion);
+                    if (!msgText.isEmpty()) {
+                        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                        builder.setTitle(R.string.notes_title);
+                        StringBuilder msg = new StringBuilder();
+                        for (String text : msgText) {
+                            msg.append(text).append("\n");
+                        }
+                        builder.setMessage(msg);
+                        builder.setPositiveButton(R.string.notes_seen, (dialog, which) -> {
+                            SharedPreferences.Editor editor = Settings.getEditor();
+                            Settings.putString(editor, "pref_msg_version", String.valueOf(maxSeq));
+                            editor.commit();
+                            dialog.cancel();
+                        });
+                        builder.setNegativeButton(android.R.string.ok, (dialog, which) -> dialog.cancel());
+                        builder.show();
+                    }
+                }
+            }
+        },2000);
+
+    }
+
+    static int parseMessages(String msgJson, ArrayList<String> msgText, int msgVersion) {
+
+//      Example
+//        {
+//            "messages": [
+//            {
+//                "seq": 3,
+//                    "tvstrt": 1692,
+//                    "tvend": 9999,
+//                    "mobstrt": 1655,
+//                    "mobend": 1700,
+//                    "msg": "Welcome to leanfront"
+//            },
+//            {
+//                "seq": 4,
+//                    "msg": "You are running a dirty version"
+//            }
+//          ]
+//        }
+
+        Reader in = new StringReader(msgJson);
+        int maxSeq = 0;
+        try (JsonReader reader = new JsonReader(in)) {
+            reader.beginObject();
+            doc:
+            for (; ; ) {
+                switch (reader.peek()) {
+                    case NAME:
+                        String name = reader.nextName();
+                        if (name.equals("messages")) {
+                            reader.beginArray();
+                            for (; ; ) {
+                                if (reader.peek() == JsonToken.END_ARRAY) {
+                                    reader.endArray();
+                                    break;
+                                }
+                                reader.beginObject();
+                                int seq = 0;
+                                String text = "";
+                                int startVer = 0;
+                                int endVer = Integer.MAX_VALUE;
+                                entry:
+                                for (; ; ) {
+                                    switch (reader.peek()) {
+                                        case NAME:
+                                            String name1 = reader.nextName();
+                                            switch (name1) {
+                                                case "seq":
+                                                    seq = reader.nextInt();
+                                                    break;
+                                                case "mobstrt":
+                                                    startVer = reader.nextInt();
+                                                    break;
+                                                case "mobend":
+                                                    endVer = reader.nextInt();
+                                                    break;
+                                                case "msg":
+                                                    text = reader.nextString();
+                                                    break;
+                                                default:
+                                                    reader.skipValue();
+                                            }
+                                            break;
+                                        case END_OBJECT:
+                                            if (seq > msgVersion
+                                                    && startVer > 0
+                                                    && BuildConfig.VERSION_CODE >= startVer
+                                                    && BuildConfig.VERSION_CODE <= endVer) {
+                                                if (seq > maxSeq)
+                                                    maxSeq = seq;
+                                                msgText.add(text);
+                                            }
+                                            reader.endObject();
+                                            break entry;
+                                    }
+                                } // entry
+                            } // results
+                        } else {
+                            reader.skipValue();
+                        }
+                        break;
+                    case END_OBJECT:
+                        reader.endObject();
+                        break doc;
+                    default:
+                }
+            } // doc
+        } catch (IOException | IllegalStateException e) {
+            Log.e(TAG, CLASS + " Exception parsing: " + msgJson, e);
+        }
+        return maxSeq;
+    }
+
     public static int find(String[] arr, String target, int idefault) {
         for (int ix = 0 ; ix < arr.length; ix++) {
             if (target.equals(arr[ix])) return ix;
@@ -244,6 +384,7 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra(LIST_TITLE,vlm.getTitle());
             intent.putExtra(LIST_VIDEOPATH,vlm.getVideoPath());
             intent.putExtra(LIST_LISTGROUP,vlm.getListingGroup());
+            intent.putExtra(SUPPRESS_NOTES,true);
         }
         intent.putExtra(RESUME_NAVITEM,model.currentNavItem);
         startActivity(intent);

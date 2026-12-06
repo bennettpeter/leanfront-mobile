@@ -24,7 +24,9 @@
     <string name="pref_duration_textsize">14</string>
     <!--    Values airdate or starttime-->
     <string name="pref_seq">starttime</string>
+    <string name="pref_multi_seq">starttime</string>
     <string name="pref_seq_ascdesc">asc</string>
+    <string name="pref_multi_seq_ascdesc">asc</string>
     <string name="pref_hide_watched">false</string>
     <string name="pref_guide_timeslots">8</string>
     <string name="pref_tweak_ts_search_pkts">2600</string>

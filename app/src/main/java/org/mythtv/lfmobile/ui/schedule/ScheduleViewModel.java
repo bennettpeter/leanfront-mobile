@@ -1,6 +1,5 @@
 package org.mythtv.lfmobile.ui.schedule;
 
-import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
@@ -285,8 +284,7 @@ public class ScheduleViewModel extends ViewModel {
     private void loadChannels() {
         if (names.isEmpty()) {
             // Get list of channels
-            Context context = MyApplication.getAppContext();
-            VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+            VideoDbHelper dbh = VideoDbHelper.getInstance();
             SQLiteDatabase db = dbh.getReadableDatabase();
             if (db == null)
                 return;

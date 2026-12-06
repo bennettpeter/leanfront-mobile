@@ -3,6 +3,7 @@ package org.mythtv.lfmobile.data;
 import android.annotation.SuppressLint;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Looper;
 import android.os.Handler;
@@ -10,6 +11,7 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 
+import org.mythtv.lfmobile.MainActivityModel;
 import org.mythtv.lfmobile.MyApplication;
 import org.mythtv.lfmobile.ui.schedule.RecordRule;
 import org.mythtv.lfmobile.ui.videolist.VideoListModel;
@@ -24,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.TimeZone;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -249,7 +252,7 @@ public class AsyncBackendCall implements Runnable {
                         if (xmlResult != null && "true".equals(xmlResult.getString())) {
                             Context context = MyApplication.getAppContext();
                             if (context != null) {
-                                VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+                                VideoDbHelper dbh = VideoDbHelper.getInstance();
                                 SQLiteDatabase db = dbh.getWritableDatabase();
                                 if (db != null) {
                                     // delete entry from video table
@@ -299,9 +302,8 @@ public class AsyncBackendCall implements Runnable {
                     }
                     break;
                 case Action.REMOVE_RECENT:
-                    Context context = MyApplication.getAppContext();
                     // Gets the data repository in write mode
-                    VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+                    VideoDbHelper dbh = VideoDbHelper.getInstance();
                     SQLiteDatabase db = dbh.getWritableDatabase();
                     if (db == null)
                         break;
@@ -732,6 +734,46 @@ public class AsyncBackendCall implements Runnable {
                 case Action.DUMMY:
                     break;
 
+                case Action.GET_UUID:
+                    try {
+                        String urlString = XmlNode.mythApiUrl(null,
+                                "/Myth/GetSetting?HostName=_GLOBAL_&Key=SystemUUID");
+                        xmlResult = XmlNode.fetch(urlString, null);
+                    } catch (IOException | XmlPullParserException e) {
+                        Log.e(TAG, CLASS + " Exception ", e);
+                        break;
+                    }
+                    String uuid = null;
+                    if (xmlResult != null)
+                        uuid = xmlResult.getString();
+                    if (uuid == null) {
+                        uuid = UUID.randomUUID().toString();
+                        try {
+                            String urlString = XmlNode.mythApiUrl(null,
+                                    "/Myth/PutSetting?HostName=_GLOBAL_&Key=SystemUUID&Value="
+                                            + uuid);
+                            xmlResult = XmlNode.fetch(urlString, "POST");
+                        } catch (IOException | XmlPullParserException e) {
+                            Log.e(TAG, CLASS + " Exception ", e);
+                            break;
+                        }
+                        try {
+                            String urlString = XmlNode.mythApiUrl(null,
+                                    "/Myth/GetSetting?HostName=_GLOBAL_&Key=SystemUUID");
+                            xmlResult = XmlNode.fetch(urlString, null);
+                        } catch (IOException | XmlPullParserException e) {
+                            Log.e(TAG, CLASS + " Exception ", e);
+                            break;
+                        }
+                    }
+                    if (xmlResult != null) {
+                        uuid = xmlResult.getString();
+                        SharedPreferences.Editor editor = Settings.getEditor();
+                        Settings.putString(editor,"pref_uuid", uuid);
+                        editor.commit();
+                    }
+                    break;
+
                 default:
                     String method = null;
                     switch (task) {
@@ -868,9 +910,8 @@ public class AsyncBackendCall implements Runnable {
         long localBkmark = 0;
 
         // Update last used
-        Context context = MyApplication.getAppContext();
         // Gets the data repository in write mode
-        VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+        VideoDbHelper dbh = VideoDbHelper.getInstance();
         SQLiteDatabase db = dbh.getWritableDatabase();
         if (db == null)
             return null;
@@ -897,6 +938,8 @@ public class AsyncBackendCall implements Runnable {
             db.insert(VideoContract.StatusEntry.TABLE_NAME,
                     null, values);
         }
+        if ("true".equals(Settings.getString("pref_share_recents")))
+            MainActivityModel.getInstance().fbUpdateFromDB(video.videoUrlPath);
 
         return xmlResult;
     }

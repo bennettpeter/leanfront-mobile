@@ -76,3 +76,5 @@ tmp
 .externalNativeBuild
 .cxx
 
+# Keys
+app/google-services.json

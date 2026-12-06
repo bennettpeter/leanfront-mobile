@@ -1,5 +1,14 @@
 plugins {
-    alias(libs.plugins.android.application)
+    id 'com.android.application'
+    // Add the Google services Gradle plugin
+    id 'com.google.gms.google-services'
+}
+apply plugin: 'com.android.application'
+apply plugin: 'idea'
+idea {
+    module {
+        excludeDirs.add(file('app/src/main/jni/ffmpeg'))
+    }
 }
 
 tasks.register('gitinfo') {
@@ -72,6 +81,9 @@ android {
 dependencies {
 
     implementation libs.appcompat
+    implementation libs.firebase.auth
+    implementation libs.firebase.config
+    implementation libs.firebase.database
     implementation libs.material
     implementation libs.recyclerview
     implementation libs.constraintlayout
@@ -99,5 +111,12 @@ dependencies {
     implementation 'androidx.media3:media3-common'
     implementation 'androidx.media3:media3-decoder-ffmpeg'
     implementation 'androidx.media3:media3-datasource-okhttp'
+
+    // Import the Firebase BoM
+    implementation platform('com.google.firebase:firebase-bom:35.1.0')
+    implementation platform('com.google.firebase:firebase-config')
+    implementation platform('com.google.firebase:firebase-database')
+    implementation platform("com.google.firebase:firebase-analytics")
+    implementation platform("com.google.firebase:firebase-auth")
 
 }

@@ -151,7 +151,7 @@ public class FetchVideos implements Runnable{
                     }
                 }
                 if (firstLoop) {
-                    VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+                    VideoDbHelper dbh = VideoDbHelper.getInstance();
                     SQLiteDatabase db = dbh.getWritableDatabase();
                     if (db == null)
                         return;
@@ -176,7 +176,7 @@ public class FetchVideos implements Runnable{
                     }
 //                    VideoDbHelper.releaseDatabase();
                 }
-                VideoDbHelper dbh = VideoDbHelper.getInstance(context);
+                VideoDbHelper dbh = VideoDbHelper.getInstance();
                 SQLiteDatabase db = dbh.getWritableDatabase();
                 db.beginTransaction();
                 for (ContentValues row : contentValuesList) {

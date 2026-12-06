@@ -27,7 +27,6 @@ import androidx.preference.PreferenceManager;
 
 import org.mythtv.lfmobile.MainActivity;
 import org.mythtv.lfmobile.MainActivityModel;
-import org.mythtv.lfmobile.MyApplication;
 import org.mythtv.lfmobile.R;
 import org.mythtv.lfmobile.data.BackendCache;
 import org.mythtv.lfmobile.data.Settings;
@@ -260,9 +259,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements MainAc
             bar.setHomeAsUpIndicator(R.drawable.west_24px);
             bar.setHomeButtonEnabled(true);
         }
-        String user = Settings.getString("pref_backend_userid").trim();
-        if (bCache.loginNeeded && !user.equals(MyApplication.getAppContext()
-                .getString(R.string.demo_user))) {
+        if (bCache.loginNeeded) {
             myFindPreference ("pref_backend_userid").setVisible(true);
             myFindPreference ("pref_backend_passwd").setVisible(true);
         } else {
