@@ -91,7 +91,9 @@ public class MainActivityModel extends ViewModel {
     @Override
     protected void onCleared() {
         super.onCleared();
-        instance = null;
+        // Do not set instance to null because when the app restarts itself, the new
+        // instance is created before the old one is cleared.
+//        instance = null;
     }
 
     void initialize() {
